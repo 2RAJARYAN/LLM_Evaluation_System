@@ -1,0 +1,25 @@
+[project]
+name = "llm-evaluation-system"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "2RAJARYAN", email = "rajabijit99+github@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.8.5",
+    "langchain-ollama>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
+    "pymupdf>=2.2",
+    "pypdf>=7.1.1",
+]
+
+[project.scripts]
+llm-evaluation-system = "llm_evaluation_system:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
