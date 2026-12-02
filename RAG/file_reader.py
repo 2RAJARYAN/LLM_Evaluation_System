@@ -25,7 +25,7 @@ def extract_paragraph(pdf_path:str|Path)->list[str]:
     return paragraphs
 
 
-print(extract_paragraph("..\\pdfs\\Penguins_ACL.pdf"))
+# print(extract_paragraph("..\\pdfs\\Penguins_ACL.pdf"))
 
 
 
