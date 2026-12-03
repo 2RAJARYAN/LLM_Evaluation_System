@@ -7,16 +7,16 @@ from deepeval import evaluate
 from deepeval.models import OllamaModel,GeminiModel
 
 
-# ollama_model = OllamaModel(
-#     model="llama3.1",
-#     base_url="http://localhost:11434",
-#     temperature=0
-# )
-gemini_model=GeminiModel(
-    model="gemini-3.5-flash-lite",
-    api_key=os.getenv("GOOGLE_API_KEY"),
+ollama_model = OllamaModel(
+    model="llama3.1",
+    base_url="http://localhost:11434",
     temperature=0
 )
+# gemini_model=GeminiModel(
+#     model="gemini-3.5-flash-lite",
+#     api_key=os.getenv("GOOGLE_API_KEY"),
+#     temperature=0
+# )
 
 with open("result1.jsonl","r",encoding="utf-8") as file:
     results=[json.loads(line) for line in file]
@@ -42,9 +42,9 @@ for i,result in enumerate(results,start=1):
 
     questions_tests.append(test_case)
 
-answer_relevancy=AnswerRelevancyMetric(threshold=0.7,model=gemini_model)
-faithfulness=FaithfulnessMetric(threshold=0.7,model=gemini_model)
-context_relevency=ContextualRelevancyMetric(threshold=0.7,model=gemini_model)
+answer_relevancy=AnswerRelevancyMetric(threshold=0.7,model=ollama_model)
+faithfulness=FaithfulnessMetric(threshold=0.7,model=ollama_model)
+context_relevency=ContextualRelevancyMetric(threshold=0.7,model=ollama_model)
 correctness=GEval(
     name="Correctness",
     criteria=(
@@ -54,7 +54,7 @@ correctness=GEval(
         SingleTurnParams.ACTUAL_OUTPUT,
         SingleTurnParams.EXPECTED_OUTPUT
     ],
-    model=gemini_model,
+    model=ollama_model,
     threshold=0.7
 )
 
